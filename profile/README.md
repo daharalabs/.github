@@ -1,52 +1,86 @@
 <p align="center">
-  <img src="dahara-banner.png" alt="Dahara Labs: Exploring the latent space" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.png">
+    <img src="assets/hero.gif" width="100%" alt="Letters from Indian scripts drift like a galaxy, fold into a single point of light, and open into the Dahara Labs seal. Exploring the latent space.">
+  </picture>
 </p>
 
-**Dahara Labs is an independent AI research lab from the northeast of India, started by two brothers from Agartala, Tripura.**
+**Dahara Labs is an independent AI research lab from the northeast of India, started by two brothers from Agartala, Tripura.** We are working towards frontier-scale language models built around India, starting with the languages today's models serve least.
 
-We are working towards frontier-scale language models built around India: its languages, its knowledge and its points of view. We start with the languages today's models serve least, including those of our home state. It is early, and we work in the open, including the results that don't go our way.
+**दहर** (*dahara*) means small, or subtle. The Chandogya Upanishad speaks of a tiny space within the heart that holds heaven and earth, sun and moon. Latent space is the modern version of that idea: a large world folded into a small one.
 
-## What we research
+## The languages we start with
 
-- **Low-resource Indic languages.** Datasets, tokenizers and translation, starting with Kokborok, Chakma, Mog and the Bengali dialects around Tripura.
-- **Model building.** Pretraining data, attention, mixture-of-experts and training at small scale, so that we know what to scale.
-- **Fine-tuning.** Adapting open models to new languages and knowledge on a small budget.
-- **LLM inference.** Serving engines, quantization and the real cost of a token.
+<img src="assets/languages.svg" width="100%" alt="A map of fourteen languages of Tripura, including Kokborok, Chakma, Bishnupriya, Mog, Mizo and Garo, and seven regional varieties of Bengali, all flowing into the Dahara seal.">
+
+Few of these languages have the data a modern model needs. So we begin at the beginning: a place for speakers to collect, check and label real sentences.
+
+<img src="assets/bytes.svg" width="100%" alt="The name Kokborok takes 8 bytes in Latin letters and 15 in Bengali letters. Chakma, in its own script, takes 24.">
+
+## Where we are, drawn to scale
+
+<img src="assets/scale.svg" width="100%" alt="Three circles with areas in proportion to model size: 120 billion parameters for the shared ERA V5 model led by The School of AI, 40 billion for the India-first model we are planning data for, and 21 million for the model we trained in moe-lab, which appears as a dot.">
+
+We are early, and we would rather show it than hide it. Small models are where we learn what is worth scaling.
+
+## How we get there
+
+<img src="assets/path.svg" width="100%" alt="Five steps. Listen: collect and check real sentences. Measure: decide what a model should read. Build: learn what is worth scaling. Adapt: teach it new knowledge cheaply. Serve: answer fast, on small machines.">
+
+## Inside the work
+
+**Half the experts were asleep.** A mixture-of-experts model splits its work among many small experts. Left alone, about half of ours barely took part. A balancer woke most of them up. This is real training data from [moe-lab](https://github.com/daharalabs/moe-lab).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/experts-still.png">
+  <img src="assets/experts.gif" width="100%" alt="Two grids of 768 experts during training on 30 million tokens. Without balancing, about 390 experts stay nearly idle. With a balancer, about 60 do.">
+</picture>
+
+<sub>Each row is one of 12 layers and each column one of 64 experts. Bright means busy. "Nearly idle" means under a tenth of an even share.</sub>
+
+**What if a model read less?** Every new word can look back at all the words before it, or at a chosen few. [attention-variants-lab](https://github.com/daharalabs/attention-variants-lab) rebuilds the major answers since 2017 from scratch.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/attention-still.png">
+  <img src="assets/attention.gif" width="100%" alt="Four attention patterns over 24 tokens. Full attention needs 300 lookups, the Sparse Transformer 156, a sliding window 110, and StreamingLLM 147.">
+</picture>
 
 ## Projects
 
-### India and its languages
+<p align="center">
+  <a href="https://github.com/sourav-dhar/shoonya-tp-studio"><img src="assets/card-shoonya.svg" width="49%" alt="Shoonya TP"></a>
+  <a href="https://github.com/daharalabs/bharat-data-atlas"><img src="assets/card-atlas.svg" width="49%" alt="bharat-data-atlas"></a>
+  <a href="https://github.com/daharalabs/era-v5-lab"><img src="assets/card-era.svg" width="49%" alt="era-v5-lab"></a>
+  <a href="https://github.com/daharalabs/moe-lab"><img src="assets/card-moe.svg" width="49%" alt="moe-lab"></a>
+  <a href="https://github.com/daharalabs/attention-variants-lab"><img src="assets/card-attention.svg" width="49%" alt="attention-variants-lab"></a>
+  <a href="https://github.com/daharalabs/MEMo"><img src="assets/card-memo.svg" width="49%" alt="MEMo"></a>
+  <a href="https://github.com/daharalabs/system-one-from-scratch"><img src="assets/card-system.svg" width="49%" alt="system-one-from-scratch"></a>
+  <a href="https://github.com/daharalabs/nanoserve"><img src="assets/card-nanoserve.svg" width="49%" alt="nanoserve"></a>
+  <a href="https://github.com/daharalabs/serve-glm-5-2"><img src="assets/card-glm.svg" width="49%" alt="serve-glm-5-2"></a>
+  <a href="https://github.com/daharalabs/gemma-4-local-m6"><img src="assets/card-gemma.svg" width="49%" alt="gemma-4-local-m6"></a>
+  <a href="https://github.com/daharalabs/slm-ocr-pipeline"><img src="assets/card-ocr.svg" width="49%" alt="slm-ocr-pipeline"></a>
+  <a href="https://github.com/daharalabs/occasio"><img src="assets/card-occasio.svg" width="49%" alt="Occasio"></a>
+</p>
 
-| Project | What it is | Status |
-| --- | --- | --- |
-| [bharat-data-atlas](https://github.com/daharalabs/bharat-data-atlas) | A measured data recipe for an India-first 40B model | Research and planning |
-| [shoonya-tp-studio](https://github.com/sourav-dhar/shoonya-tp-studio) and [shoonya-tp-core](https://github.com/sourav-dhar/shoonya-tp-core) | An annotation platform for building datasets in Tripura's languages, forked from [AI4Bharat's Shoonya](https://github.com/AI4Bharat/Shoonya) | In development |
+<details>
+<summary>The same list as text</summary>
+<br>
 
-### Model building and fine-tuning
+- [Shoonya TP](https://github.com/sourav-dhar/shoonya-tp-studio): an annotation platform for Tripura's languages, forked from [AI4Bharat's Shoonya](https://github.com/AI4Bharat/Shoonya) ([web app](https://github.com/sourav-dhar/shoonya-tp-studio), [backend](https://github.com/sourav-dhar/shoonya-tp-core)). In development.
+- [bharat-data-atlas](https://github.com/daharalabs/bharat-data-atlas): a measured data recipe for an India-first 40B model. Research and planning.
+- [era-v5-lab](https://github.com/daharalabs/era-v5-lab): our fork of [The School of AI's ERA V5 lab](https://github.com/theschoolofai/era-v5-lab), a shared effort to train a 120B mixture-of-experts model. In progress.
+- [moe-lab](https://github.com/daharalabs/moe-lab): a dense GPT turned into a mixture of experts, then balanced, grown and dissected. Results published.
+- [attention-variants-lab](https://github.com/daharalabs/attention-variants-lab): the major attention mechanisms since 2017, from scratch. Code ready, GPU comparisons next.
+- [MEMo](https://github.com/daharalabs/MEMo): a low-cost reproduction of *Memory as a Model*. First results.
+- [system-one-from-scratch](https://github.com/daharalabs/system-one-from-scratch): a fast decision model with calibrated probabilities. First findings.
+- [nanoserve](https://github.com/daharalabs/nanoserve): a small PyTorch serving engine with continuous batching. Engine works, GPU benchmarks next.
+- [serve-glm-5-2](https://github.com/daharalabs/serve-glm-5-2): when does speculative decoding stop paying for itself? Study design.
+- [gemma-4-local-m6](https://github.com/daharalabs/gemma-4-local-m6): Gemma 4 quantized and measured on an Apple M6 laptop. In progress.
+- [slm-ocr-pipeline](https://github.com/daharalabs/slm-ocr-pipeline): self-hosted document parsing with small models. Under construction.
+- [Occasio](https://github.com/daharalabs/occasio): an open-source platform for running events. In development.
 
-| Project | What it is | Status |
-| --- | --- | --- |
-| [era-v5-lab](https://github.com/daharalabs/era-v5-lab) | Our fork of [The School of AI's ERA V5 lab](https://github.com/theschoolofai/era-v5-lab), a shared effort to train a 120B mixture-of-experts model, which Sourav contributes to | In progress, led by The School of AI |
-| [moe-lab](https://github.com/daharalabs/moe-lab) | Turning a dense GPT into a mixture of experts, then balancing, growing and dissecting it | Results published |
-| [attention-variants-lab](https://github.com/daharalabs/attention-variants-lab) | The major attention mechanisms since 2017, written from scratch and tested | Code ready, GPU comparisons to come |
-| [MEMo](https://github.com/daharalabs/MEMo) | A low-cost reproduction of *Memory as a Model*, using LoRA to train a small model as memory | First results |
-| [system-one-from-scratch](https://github.com/daharalabs/system-one-from-scratch) | A fast decision model that returns calibrated probabilities in one pass | First findings |
-
-### Inference
-
-| Project | What it is | Status |
-| --- | --- | --- |
-| [nanoserve](https://github.com/daharalabs/nanoserve) | A small PyTorch serving engine with a paged KV cache and continuous batching | Engine working, GPU benchmarks to come |
-| [serve-glm-5-2](https://github.com/daharalabs/serve-glm-5-2) | When does speculative decoding stop paying for itself? | Study design |
-| [gemma-4-local-m6](https://github.com/daharalabs/gemma-4-local-m6) | Gemma 4 quantized and benchmarked on an Apple M6 laptop | In progress |
-| [slm-ocr-pipeline](https://github.com/daharalabs/slm-ocr-pipeline) | Self-hosted document parsing with small open-weight models | Under construction |
-
-We also build [Occasio](https://github.com/daharalabs/occasio), an open-source platform for running events.
-
-## The name
-
-**दहर** (*dahara*) means small, or subtle. The Chandogya Upanishad speaks of a tiny space within the heart, and says that heaven and earth, sun and moon are all held inside it. Latent space is the modern version of that idea: a large world folded into a small one.
+</details>
 
 ## Work with us
 
-If you speak, teach or study a low-resource Indian language, we would love to hear from you. Open an issue on any project, or reach us through our profiles: [Sourav Dhar](https://github.com/sourav-dhar) and [Sanit Dhar](https://github.com/Sanitdhar).
+If you speak, teach or study a low-resource Indian language, we would love to hear from you. Open an issue on any project, or write to us through our profiles: [Sourav Dhar](https://github.com/sourav-dhar) and [Sanit Dhar](https://github.com/Sanitdhar).
