@@ -26,6 +26,7 @@ We are working towards frontier-scale language models built around India: its la
 
 | Project | What it is | Status |
 | --- | --- | --- |
+| [era-v5-lab](https://github.com/daharalabs/era-v5-lab) | Our fork of [The School of AI's ERA V5 lab](https://github.com/theschoolofai/era-v5-lab), a shared effort to train a 120B mixture-of-experts model, which Sourav contributes to | In progress, led by The School of AI |
 | [moe-lab](https://github.com/daharalabs/moe-lab) | Turning a dense GPT into a mixture of experts, then balancing, growing and dissecting it | Results published |
 | [attention-variants-lab](https://github.com/daharalabs/attention-variants-lab) | The major attention mechanisms since 2017, written from scratch and tested | Code ready, GPU comparisons to come |
 | [MEMo](https://github.com/daharalabs/MEMo) | A low-cost reproduction of *Memory as a Model*, using LoRA to train a small model as memory | First results |
